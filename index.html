@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Besh Qozon – Haqiqiy O'zbek Palovi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #161616;
+            --bg-card-hover: #1c1c1c;
+            --bg-elevated: #1a1a1a;
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --gold-dark: #8B6914;
+            --gold-glow: rgba(201, 168, 76, 0.15);
+            --gold-glow-strong: rgba(201, 168, 76, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #c0c0c0;
+            --text-muted: #707070;
+            --border: #222222;
+            --border-light: #2a2a2a;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .light-mode {
+            --bg-primary: #f5f0e8;
+            --bg-secondary: #ebe5d9;
+            --bg-card: #ffffff;
+            --bg-card-hover: #faf7f2;
+            --bg-elevated: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-muted: #999999;
+            --border: #e0d8c8;
+            --border-light: #d8d0c0;
+            --gold-glow: rgba(201, 168, 76, 0.1);
+            --gold-glow-strong: rgba(201, 168, 76, 0.2);
+        }
+
+        html { font-size: 16px; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background 0.6s ease, color 0.6s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== LOADING SCREEN ========== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #C9A84C, #E8D48B, #C9A84C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+        .loader-bar-container {
+            width: 200px;
+            height: 2px;
+            background: #222;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .loader-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #C9A84C, #E8D48B);
+            border-radius: 2px;
+            animation: loaderProgress 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes loaderProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 1.5rem;
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+        .light-mode .navbar.scrolled {
+            background: rgba(245, 240, 232, 0.85);
+        }
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #0a0a0a;
+            font-weight: 800;
+        }
+        .nav-logo-text {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+        .nav-logo-text span {
+            color: var(--gold);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold);
+            background: var(--gold-glow);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            transition: var(--transition);
+        }
+        .nav-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-glow);
+        }
+        .nav-lang-btn {
+            width: auto;
+            padding: 0 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .nav-cta {
+            padding: 0.55rem 1.25rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0a0a0a;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(201, 168, 76, 0.3);
+        }
+        .mobile-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(24px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .mobile-menu.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .mobile-menu .nav-link {
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+        }
+        .mobile-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) saturate(0.8);
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, 
+                rgba(10,10,10,0.6) 0%, 
+                rgba(10,10,10,0.3) 40%, 
+                rgba(10,10,10,0.5) 70%,
+                rgba(10,10,10,1) 100%
+            );
+        }
+        .hero-grain {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("");
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 100px;
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 2.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-title .gold {
+            background: linear-gradient(135deg, #C9A84C, #E8D48B, #C9A84C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 2.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 2.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .btn-primary {
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0a0a0a;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(201, 168, 76, 0.35);
+        }
+        .btn-secondary {
+            padding: 0.9rem 2rem;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-glow);
+            transform: translateY(-2px);
+        }
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .hero-meta-item .iconify {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+        .hero-meta-item .stars {
+            color: #f59e0b;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUp 1s 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, var(--gold), transparent);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            50.1% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== SECTION SHARED ========== */
+        .section {
+            padding: 6rem 1.5rem;
+        }
+        .section-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .section-label::before, .section-label::after {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--gold-dark);
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ========== REVEAL ANIMATION ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ========== MENU SECTION ========== */
+        .menu-section {
+            background: var(--bg-secondary);
+            transition: background 0.6s ease;
+        }
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .menu-tab {
+            padding: 0.6rem 1.5rem;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .menu-tab:hover {
+            border-color: var(--gold-dark);
+            color: var(--gold);
+        }
+        .menu-tab.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0a0a0a;
+            border-color: transparent;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        .menu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .menu-card:hover {
+            border-color: var(--gold-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 0 0 1px var(--gold-dark);
+        }
+        .menu-card-img {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.08);
+        }
+        .menu-card-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.3rem 0.75rem;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 6px;
+            color: var(--gold);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .menu-card-body {
+            padding: 1.25rem;
+        }
+        .menu-card-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.01em;
+        }
+        .menu-card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .menu-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .menu-card-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        .menu-card-price small {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .menu-card-add {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .menu-card-add:hover {
+            background: var(--gold);
+            color: #0a0a0a;
+            border-color: var(--gold);
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-images {
+            position: relative;
+            height: 550px;
+        }
+        .about-img-main {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+        .about-img-float {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .about-float-badge {
+            position: absolute;
+            top: 2rem;
+            right: -2rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0a0a0a;
+            padding: 1.25rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(201, 168, 76, 0.3);
+        }
+        .about-float-badge .number {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .about-float-badge .text {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+        }
+        .about-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .about-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        .about-feature:hover {
+            border-color: var(--gold-dark);
+            background: var(--gold-glow);
+        }
+        .about-feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .about-feature-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .about-feature-text small {
+            display: block;
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 0.15rem;
+        }
+
+        /* ========== PROCESS SECTION ========== */
+        .process-section {
+            background: var(--bg-secondary);
+            transition: background 0.6s ease;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .process-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .process-card:hover {
+            border-color: var(--gold-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+        }
+        .process-num {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        .process-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            background: var(--gold-glow);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+        .process-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .process-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ========== GALLERY ========== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto;
+            gap: 1rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 200px;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gallery-item:nth-child(1) img {
+            min-height: 100%;
+            height: 100%;
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(10,10,10,0.8) 100%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.25rem;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay-text {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .gallery-overlay-text small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+            margin-top: 0.2rem;
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews-section {
+            background: var(--bg-secondary);
+            transition: background 0.6s ease;
+        }
+        .reviews-scroll {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .reviews-scroll::-webkit-scrollbar { display: none; }
+        .review-card {
+            flex: 0 0 380px;
+            scroll-snap-align: start;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: var(--transition);
+        }
+        .review-card:hover {
+            border-color: var(--gold-dark);
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+        .review-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .review-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .review-stars {
+            color: #f59e0b;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .review-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+        .contact-card:hover {
+            border-color: var(--gold-dark);
+            background: var(--gold-glow);
+        }
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .contact-card h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .contact-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .contact-card a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+        .contact-map {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 100%;
+            min-height: 400px;
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: 0;
+            filter: grayscale(0.5) contrast(1.1);
+        }
+        .contact-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .btn-tg {
+            padding: 0.75rem 1.5rem;
+            background: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-tg:hover {
+            background: #0077b5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 136, 204, 0.3);
+        }
+        .btn-phone {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold-dark);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-phone:hover {
+            background: var(--gold-glow);
+            transform: translateY(-2px);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            transition: background 0.6s ease;
+        }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin-top: 1rem;
+            max-width: 300px;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .footer-social {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .footer-social:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-glow);
+        }
+        .footer-col h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 0.35rem 0;
+            transition: var(--transition);
+        }
+        .footer-col a:hover {
+            color: var(--gold);
+            transform: translateX(4px);
+        }
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .footer-bottom a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* ========== TOAST ========== */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .toast {
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--gold-dark);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(16px);
+        }
+        .toast.out {
+            animation: toastOut 0.3s ease forwards;
+        }
+        .toast .iconify { color: var(--gold); font-size: 1.2rem; }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes toastOut {
+            to { opacity: 0; transform: translateY(10px) scale(0.95); }
+        }
+
+        /* ========== LIGHTBOX ========== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 8000;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            cursor: zoom-out;
+        }
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 12px;
+            transform: scale(0.9);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .lightbox.open img {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .about-images { height: 400px; }
+            .about-img-float { width: 150px; height: 150px; }
+            .about-float-badge { right: 0; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(1) { grid-column: span 2; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 4rem 1rem; }
+            .nav-links { display: none; }
+            .nav-cta { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero-meta { flex-direction: column; gap: 0.75rem; }
+            .hero-meta-item { font-size: 0.8rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item img { min-height: 200px !important; height: 200px !important; }
+            .review-card { flex: 0 0 300px; }
+            .about-features { grid-template-columns: 1fr; }
+            .about-float-badge { display: none; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 0.75rem; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions { flex-direction: column; width: 100%; }
+            .hero-actions a, .hero-actions button { width: 100%; justify-content: center; }
+            .contact-btns { flex-direction: column; }
+            .contact-btns a { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-logo">Besh Qozon</div>
+        <div class="loader-bar-container">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <span class="iconify" data-icon="lucide:x"></span>
+        </button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="mobile-close" onclick="toggleMobile()">
+            <span class="iconify" data-icon="lucide:x"></span>
+        </button>
+        <a href="#home" class="nav-link" onclick="toggleMobile()" data-uz="Bosh sahifa" data-en="Home">Bosh sahifa</a>
+        <a href="#menu" class="nav-link" onclick="toggleMobile()" data-uz="Menyu" data-en="Menu">Menyu</a>
+        <a href="#about" class="nav-link" onclick="toggleMobile()" data-uz="Biz haqimizda" data-en="About Us">Biz haqimizda</a>
+        <a href="#gallery" class="nav-link" onclick="toggleMobile()" data-uz="Galereya" data-en="Gallery">Galereya</a>
+        <a href="#reviews" class="nav-link" onclick="toggleMobile()" data-uz="Fikrlar" data-en="Reviews">Fikrlar</a>
+        <a href="#contact" class="nav-link" onclick="toggleMobile()" data-uz="Aloqa" data-en="Contact">Aloqa</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#home" class="nav-logo">
+                <div class="nav-logo-icon">BQ</div>
+                <div class="nav-logo-text">Besh <span>Qozon</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" data-uz="Bosh sahifa" data-en="Home">Bosh sahifa</a>
+                <a href="#menu" class="nav-link" data-uz="Menyu" data-en="Menu">Menyu</a>
+                <a href="#about" class="nav-link" data-uz="Biz haqimizda" data-en="About Us">Biz haqimizda</a>
+                <a href="#gallery" class="nav-link" data-uz="Galereya" data-en="Gallery">Galereya</a>
+                <a href="#reviews" class="nav-link" data-uz="Fikrlar" data-en="Reviews">Fikrlar</a>
+                <a href="#contact" class="nav-link" data-uz="Aloqa" data-en="Contact">Aloqa</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="toggleTheme()" title="Toggle theme">
+                    <span class="iconify" data-icon="lucide:sun" id="theme-icon"></span>
+                </button>
+                <button class="nav-btn nav-lang-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+                <a href="tel:+998712009444" class="nav-cta" data-uz="Buyurtma berish" data-en="Order Now">Buyurtma berish</a>
+                <button class="mobile-toggle" onclick="toggleMobile()">
+                    <span class="iconify" data-icon="lucide:menu"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://avatars.mds.yandex.net/get-altay/14097168/2a000001946dc3479d74fb1b0b70d2dcc328/L_height" alt="Besh Qozon Plov">
+            <div class="hero-overlay"></div>
+            <div class="hero-grain"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                <span data-uz="Hozir ochiq" data-en="Open Now">Hozir ochiq</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-uz="Besh Qozon" data-en="Besh Qozon">Besh Qozon</span><br>
+                <span class="gold" data-uz="Haqiqiy O'zbek Palovi" data-en="Authentic Uzbek Plov">Haqiqiy O'zbek Palovi</span>
+            </h1>
+            <p class="hero-subtitle" data-uz="An'anaviy ta'm, zamonaviy muhit. Toshkentning eng mashhur plov markazi." data-en="Traditional taste, modern atmosphere. Tashkent's most famous plov center.">An'anaviy ta'm, zamonaviy muhit. Toshkentning eng mashhur plov markazi.</p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn-primary">
+                    <span class="iconify" data-icon="lucide:utensils-crossed"></span>
+                    <span data-uz="Buyurtma berish" data-en="Order Now">Buyurtma berish</span>
+                </a>
+                <a href="#contact" class="btn-secondary">
+                    <span class="iconify" data-icon="lucide:calendar"></span>
+                    <span data-uz="Stol band qilish" data-en="Reserve a Table">Stol band qilish</span>
+                </a>
+            </div>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="stars">★★★★★</span>
+                    <span>4.6</span>
+                    <span data-uz="(6000+ fikrlar)" data-en="(6000+ reviews)">(6000+ fikrlar)</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="iconify" data-icon="lucide:clock"></span>
+                    <span>06:00 – 00:00</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="iconify" data-icon="lucide:map-pin"></span>
+                    <span>Toshkent</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span data-uz="Pastga aylantiring" data-en="Scroll Down">Pastga aylantiring</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== MENU ==================== -->
+    <section class="section menu-section" id="menu">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div class="section-label" data-uz="Menyu" data-en="Menu">Menyu</div>
+                <h2 class="section-title" data-uz="Eng mashhur taomlarimiz" data-en="Our Most Popular Dishes">Eng mashhur taomlarimiz</h2>
+                <p class="section-desc" data-uz="Har bir taom an'anaviy retsept bo'yicha, yong'oq yog'ochida tayyorlanadi." data-en="Every dish is prepared according to traditional recipes, on wood fire.">Har bir taom an'anaviy retsept bo'yicha, yong'oq yog'ochida tayyorlanadi.</p>
+            </div>
+
+            <div class="menu-tabs reveal">
+                <button class="menu-tab active" data-category="all" data-uz="Hammasi" data-en="All">Hammasi</button>
+                <button class="menu-tab" data-category="osh" data-uz="Osh" data-en="Plov">Osh</button>
+                <button class="menu-tab" data-category="non" data-uz="Non" data-en="Bread">Non</button>
+                <button class="menu-tab" data-category="salat" data-uz="Salatlar" data-en="Salads">Salatlar</button>
+                <button class="menu-tab" data-category="gosht" data-uz="Go'shtlar" data-en="Meat">Go'shtlar</button>
+                <button class="menu-tab" data-category="ichimlik" data-uz="Ichimliklar" data-en="Drinks">Ichimliklar</button>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section" id="about">
+        <div class="section-inner">
+            <div class="about-grid">
+                <div class="about-images reveal">
+                    <img class="about-img-main" src="https://avatars.mds.yandex.net/get-altay/15417312/2a00000196e3a21193e903af943ff0c4eeba/L_height" alt="Qozon plov">
+                    <img class="about-img-float" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw9DN9zbD8qT34cfJQpmm8x2Vl9WPnv92hKw&s" alt="Tandir non">
+                    <div class="about-float-badge">
+                        <div class="number">25+</div>
+                        <div class="text" data-uz="Yillik tajriba" data-en="Years Experience">Yillik tajriba</div>
+                    </div>
+                </div>
+                <div class="about-content reveal reveal-delay-2">
+                    <div class="section-label" data-uz="Biz haqimizda" data-en="About Us">Biz haqimizda</div>
+                    <h2 data-uz="O'tmishdan kelajakka<br>ta'm olib boramiz" data-en="Carrying taste from<br>past to future">O'tmishdan kelajakka<br>ta'm olib boramiz</h2>
+                    <p data-uz="Besh Qozon 1998-yildan buyon Toshkentning plov pishirish san'atini saqlab kelmoqda. Bizning har bir qozonimizda ming yillik an'analar yotadi." data-en="Besh Qozon has been preserving the art of plov cooking in Tashkent since 1998. Each of our kazans holds a thousand years of tradition.">Besh Qozon 1998-yildan buyon Toshkentning plov pishirish san'atini saqlab kelmoqda. Bizning har bir qozonimizda ming yillik an'analar yotadi.</p>
+                    <p data-uz="Yong'oq yog'ochida pishiriladigan haqiqiy Toshkent palovi — ziravorlar harmoniyasi va qo'y go'shtining mukammal uyg'unligi. Biz faqat eng sifatli mahsulotlardan foydalanamiz." data-en="Authentic Tashkent plov cooked on walnut wood — a harmony of spices and perfect balance of lamb meat. We use only the highest quality ingredients.">Yong'oq yog'ochida pishiriladigan haqiqiy Toshkent palovi — ziravorlar harmoniyasi va qo'y go'shtining mukammal uyg'unligi. Biz faqat eng sifatli mahsulotlardan foydalanamiz.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <span class="iconify" data-icon="lucide:flame"></span>
+                            </div>
+                            <div class="about-feature-text" data-uz="Yong'oq yog'och" data-en="Walnut Wood">
+                                Yong'oq yog'och
+                                <small data-uz="Tabiiy olovda pishirish" data-en="Cooking on natural fire">Tabiiy olovda pishirish</small>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <span class="iconify" data-icon="lucide:award"></span>
+                            </div>
+                            <div class="about-feature-text" data-uz="Sifat kafolati" data-en="Quality Guarantee">
+                                Sifat kafolati
+                                <small data-uz="Faqat eng yaxshi mahsulotlar" data-en="Only the best ingredients">Faqat eng yaxshi mahsulotlar</small>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <span class="iconify" data-icon="lucide:users"></span>
+                            </div>
+                            <div class="about-feature-text" data-uz="Katta hajm" data-en="Large Scale">
+                                Katta hajm
+                                <small data-uz="500+ porsiya kundalik" data-en="500+ portions daily">500+ porsiya kundalik</small>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <span class="iconify" data-icon="lucide:heart"></span>
+                            </div>
+                            <div class="about-feature-text" data-uz="Muhabbat bilan" data-en="Made with Love">
+                                Muhabbat bilan
+                                <small data-uz="Har bir dono donadan" data-en="Every single grain">Har bir dono donadan</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROCESS ==================== -->
+    <section class="section process-section" id="process">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div class="section-label" data-uz="Pishirish jarayoni" data-en="Cooking Process">Pishirish jarayoni</div>
+                <h2 class="section-title" data-uz="Qanday tayyorlanadi?" data-en="How Is It Made?">Qanday tayyorlanadi?</h2>
+                <p class="section-desc" data-uz="Har bir qadam — san'at. Biz palovni to'g'ri yo'l bilan tayyorlaymiz." data-en="Every step is an art. We prepare plov the right way.">Har bir qadam — san'at. Biz palovni to'g'ri yo'l bilan tayyorlaymiz.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card reveal">
+                    <div class="process-num">01</div>
+                    <div class="process-icon">
+                        <span class="iconify" data-icon="lucide:shopping-basket"></span>
+                    </div>
+                    <h3 data-uz="Mahsulot tanlash" data-en="Selecting Ingredients">Mahsulot tanlash</h3>
+                    <p data-uz="Faqat eng yangi va sifatli go'sht, guruch, sabzavot va ziravorlar tanlanadi." data-en="Only the freshest and highest quality meat, rice, vegetables and spices are selected.">Faqat eng yangi va sifatli go'sht, guruch, sabzavot va ziravorlar tanlanadi.</p>
+                </div>
+                <div class="process-card reveal reveal-delay-1">
+                    <div class="process-num">02</div>
+                    <div class="process-icon">
+                        <span class="iconify" data-icon="lucide:flame"></span>
+                    </div>
+                    <h3 data-uz="Qozon qizdirish" data-en="Heating the Kazan">Qozon qizdirish</h3>
+                    <p data-uz="Yig'ilgan yong'oq yog'ochida qozon to'g'ri haroratgacha qizdiriladi." data-en="The kazan is heated to the right temperature on collected walnut wood.">Yig'ilgan yong'oq yog'ochida qozon to'g'ri haroratgacha qizdiriladi.</p>
+                </div>
+                <div class="process-card reveal reveal-delay-2">
+                    <div class="process-num">03</div>
+                    <div class="process-icon">
+                        <span class="iconify" data-icon="lucide:chef-hat"></span>
+                    </div>
+                    <h3 data-uz="Pishirish" data-en="Cooking">Pishirish</h3>
+                    <p data-uz="Zir, piyoz, go'sht, sabzavotlar ketma-ket qo'shiladi. Har bir qadam o'z vaqtida." data-en="Zir, onions, meat, vegetables are added in sequence. Each step at its own time.">Zir, piyoz, go'sht, sabzavotlar ketma-ket qo'shiladi. Har bir qadam o'z vaqtida.</p>
+                </div>
+                <div class="process-card reveal reveal-delay-3">
+                    <div class="process-num">04</div>
+                    <div class="process-icon">
+                        <span class="iconify" data-icon="lucide:utensils-crossed"></span>
+                    </div>
+                    <h3 data-uz="Xizmat qilish" data-en="Serving">Xizmat qilish</h3>
+                    <p data-uz="Issiq holda, tandir noni bilan birga — mehmonlaringizga eng yaxshi ta'm." data-en="Served hot, with tandir bread — the best taste for your guests.">Issiq holda, tandir noni bilan birga — mehmonlaringizga eng yaxshi ta'm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALLERY ==================== -->
+    <section class="section" id="gallery">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div class="section-label" data-uz="Galereya" data-en="Gallery">Galereya</div>
+                <h2 class="section-title" data-uz="Muhit va taomlar" data-en="Atmosphere & Dishes">Muhit va taomlar</h2>
+                <p class="section-desc" data-uz="Besh Qozonning ichki va tashqi ko'rinishi, taomlar va mehmonlar." data-en="Interior and exterior of Besh Qozon, dishes and guests.">Besh Qozonning ichki va tashqi ko'rinishi, taomlar va mehmonlar.</p>
+            </div>
+            <div class="gallery-grid reveal">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://avatars.mds.yandex.net/get-altay/14185024/2a00000194ca59c2d8487b0e33480f66c0a0/L_height" alt="Katta qozon">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-text" data-uz="Ichki Muhit" data-en="Interior">Ichki Muhit<small data-uz="Haqiqiy olovda pishirish" data-en="Cooking on real fire">Haqiqiy olovda pishirish</small></div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://static.review.uz/crop/2/5/1400__100_2503102000.jpg?v=1604383758" alt="Plov taomi">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-text" data-uz="Plov taomi" data-en="Plov Dish">Plov taomi<small data-uz="Tayyor holatda" data-en="Ready to serve">Tayyor holatda</small></div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQavSOc-UWwzPEVi5iIlSs5zsK8_lOvCREFdQ&s" alt="Tandir non">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-text" data-uz="Tandir non" data-en="Tandir Bread">Tandir non<small data-uz="Issiq, mazali" data-en="Hot, delicious">Issiq, mazali</small></div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://www.afisha.uz/uploads/media/2024/11/53a24f94cfed7b63f1a62c3895a8f8f3_l.webp" alt="Ziravorlar">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-text" data-uz="Mijozlar" data-en="Guests">Mijozlar<small data-uz="Tabiiy ziravorlar" data-en="Natural spices">Tabiiy ziravorlar</small></div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn4z4QjaHk5ExTHPz_PTAVkf8hkbAobqyqUw&s" alt="Mehmonlar">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-text" data-uz="Mehmonlar" data-en="Guests">Mehmonlar<small data-uz="Qoniqish kafolati" data-en="Satisfaction guaranteed">Qoniqish kafolati</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REVIEWS ==================== -->
+    <section class="section reviews-section" id="reviews">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div class="section-label" data-uz="Mijozlar fikrlari" data-en="Customer Reviews">Mijozlar fikrlari</div>
+                <h2 class="section-title" data-uz="Mijozlarimiz nima deydi?" data-en="What Do Our Customers Say?">Mijozlarimiz nima deydi?</h2>
+                <p class="section-desc" data-uz="6000 dan ortiq mamnun mijozlarimizning haqiqiy fikrlari." data-en="Real reviews from over 6000 satisfied customers.">6000 dan ortiq mamnun mijozlarimizning haqiqiy fikrlari.</p>
+            </div>
+            <div class="reviews-scroll reveal" id="reviews-scroll">
+                <!-- Reviews injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div class="section-label" data-uz="Aloqa" data-en="Contact">Aloqa</div>
+                <h2 class="section-title" data-uz="Biz bilan bog'laning" data-en="Get In Touch">Biz bilan bog'laning</h2>
+                <p class="section-desc" data-uz="Xohlagan vaqtda buyurtma bering yoki stol band qiling." data-en="Order anytime or reserve a table.">Xohlagan vaqtda buyurtma bering yoki stol band qiling.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <span class="iconify" data-icon="lucide:map-pin"></span>
+                        </div>
+                        <div>
+                            <h4 data-uz="Manzil" data-en="Address">Manzil</h4>
+                            <p>Iftihor ko'chasi 1, Toshkent, O'zbekiston</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <span class="iconify" data-icon="lucide:phone"></span>
+                        </div>
+                        <div>
+                            <h4 data-uz="Telefon" data-en="Phone">Telefon</h4>
+                            <p><a href="tel:+998712009444">+998 71 200 94 44</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <span class="iconify" data-icon="lucide:clock"></span>
+                        </div>
+                        <div>
+                            <h4 data-uz="Ish vaqti" data-en="Working Hours">Ish vaqti</h4>
+                            <p data-uz="Har kuni: 06:00 – 00:00" data-en="Every day: 06:00 – 00:00">Har kuni: 06:00 – 00:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-btns">
+                        <a href="https://t.me/beshqozon" target="_blank" class="btn-tg">
+                            <span class="iconify" data-icon="lucide:send"></span>
+                            <span data-uz="Telegram" data-en="Telegram">Telegram</span>
+                        </a>
+                        <a href="tel:+998712009444" class="btn-phone">
+                            <span class="iconify" data-icon="lucide:phone-call"></span>
+                            <span data-uz="Qo'ng'iroq qilish" data-en="Call Now">Qo'ng'iroq qilish</span>
+                        </a>
+                        <a href="https://maps.google.com/?q=41.2995,69.2401" target="_blank" class="btn-phone">
+                            <span class="iconify" data-icon="lucide:navigation"></span>
+                            <span data-uz="Yo'nalish" data-en="Directions">Yo'nalish</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-map reveal reveal-delay-2">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.5!2d69.2401!3d41.2995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE3JzU4LjIiTiA2OcKwMTQnMjQuNCJF!5e0!3m2!1suz!2suz!4v1700000000000!5m2!1suz!2suz" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="nav-logo" style="margin-bottom: 0.25rem;">
+                        <div class="nav-logo-icon">BQ</div>
+                        <div class="nav-logo-text">Besh <span>Qozon</span></div>
+                    </a>
+                    <p data-uz="Toshkentning eng mashhur plov markazi. 1998-yildan buyon an'anaviy ta'mni saqlab kelamiz." data-en="Tashkent's most famous plov center. Preserving traditional taste since 1998.">Toshkentning eng mashhur plov markazi. 1998-yildan buyon an'anaviy ta'mni saqlab kelamiz.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social" title="Instagram">
+                            <span class="iconify" data-icon="lucide:instagram"></span>
+                        </a>
+                        <a href="#" class="footer-social" title="Facebook">
+                            <span class="iconify" data-icon="lucide:facebook"></span>
+                        </a>
+                        <a href="https://t.me/beshqozon" target="_blank" class="footer-social" title="Telegram">
+                            <span class="iconify" data-icon="lucide:send"></span>
+                        </a>
+                        <a href="#" class="footer-social" title="YouTube">
+                            <span class="iconify" data-icon="lucide:youtube"></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-uz="Sahifalar" data-en="Pages">Sahifalar</h4>
+                    <a href="#home" data-uz="Bosh sahifa" data-en="Home">Bosh sahifa</a>
+                    <a href="#menu" data-uz="Menyu" data-en="Menu">Menyu</a>
+                    <a href="#about" data-uz="Biz haqimizda" data-en="About Us">Biz haqimizda</a>
+                    <a href="#gallery" data-uz="Galereya" data-en="Gallery">Galereya</a>
+                    <a href="#contact" data-uz="Aloqa" data-en="Contact">Aloqa</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-uz="Menyu" data-en="Menu">Menyu</h4>
+                    <a href="#menu" data-uz="Toshkent Palovi" data-en="Tashkent Plov">Toshkent Palovi</a>
+                    <a href="#menu" data-uz="To'y Oshi" data-en="Wedding Plov">To'y Oshi</a>
+                    <a href="#menu" data-uz="Tandir Non" data-en="Tandir Bread">Tandir Non</a>
+                    <a href="#menu" data-uz="Salatlar" data-en="Salads">Salatlar</a>
+                    <a href="#menu" data-uz="Ichimliklar" data-en="Drinks">Ichimliklar</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-uz="Aloqa" data-en="Contact">Aloqa</h4>
+                    <a href="tel:+998712009444">+998 71 200 94 44</a>
+                    <a href="mailto:info@beshqozon.uz">info@beshqozon.uz</a>
+                    <a href="#contact" data-uz="Iftihor ko'chasi 1" data-en="Iftihor st. 1">Iftihor ko'chasi 1</a>
+                    <a href="#contact" data-uz="06:00 – 00:00" data-en="06:00 – 00:00">06:00 – 00:00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 Besh Qozon. <span data-uz="Barcha huquqlar himoyalangan." data-en="All rights reserved.">Barcha huquqlar himoyalangan.</span></span>
+                <span data-uz="Toshkent, O'zbekiston ❤️" data-en="Tashkent, Uzbekistan ❤️">Toshkent, O'zbekiston ❤️</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+    // ===== MENU DATA =====
+    const menuItems = [
+        {
+            id: 1, category: 'osh',
+            nameUz: "Toshkent Palovi", nameEn: "Tashkent Plov",
+            descUz: "An'anaviy Toshkent uslubida, qo'y go'shti bilan", descEn: "Traditional Tashkent style, with lamb",
+            price: "35 000", badgeUz: "Mashhur", badgeEn: "Popular",
+            img: "https://avatars.mds.yandex.net/get-altay/3767262/2a000001768f96c3b1b2ad358390555007cd/L_height"
+        },
+        {
+            id: 2, category: 'osh',
+            nameUz: "To'y Oshi", nameEn: "Wedding Plov",
+            descUz: "Maxsus bayram palovi, qo'y va mol go'shti bilan", descEn: "Special festive plov, with lamb and beef",
+            price: "55 000", badgeUz: "Maxsus", badgeEn: "Special",
+            img: "https://avatars.mds.yandex.net/get-altay/13482651/2a00000191a5b6fda80b2dccf80e735b3df7/orig"
+        },
+        {
+            id: 3, category: 'non',
+            nameUz: "Tandir Non", nameEn: "Tandir Bread",
+            descUz: "Issiq tandirdan, an'anaviy retsept bo'yicha", descEn: "Fresh from tandir oven, traditional recipe",
+            price: "8 000", badgeUz: "Yangi", badgeEn: "Fresh",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7mhjSVGoPALG9zVSfWu_0OvtBAYNYZdxXPw&s"
+        },
+        {
+            id: 4, category: 'non',
+            nameUz: "Patir Non", nameEn: "Patir Bread",
+            descUz: "Yog'li, qarsillagan, mazali patir", descEn: "Oily, crispy, delicious patir",
+            price: "12 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1pioqI69czbR5QWG5QYDj4-yjcs10D98qCA&s"
+        },
+        {
+            id: 5, category: 'salat',
+            nameUz: "Achchiq-chuchuk", nameEn: "Achchiq-chuchuk Salad",
+            descUz: "Piyoz, pomidor, achchiq qalampir", descEn: "Onion, tomato, hot pepper",
+            price: "12 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8WzpHjk3VG_xK5mXdU1KAVWtnsgXHjquJlQ&s"
+        },
+        {
+            id: 6, category: 'salat',
+            nameUz: "Shakarob", nameEn: "Shakarob Salad",
+            descUz: "Pomidor, piyoz, zaytun moyi", descEn: "Tomato, onion, olive oil",
+            price: "10 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_XWabIUrWNwzp-slC05MjDR1xcS3hQDib8A&s"
+        },
+        {
+            id: 7, category: 'salat',
+            nameUz: "Morkovli salat", nameEn: "Carrot Salad",
+            descUz: "Qaynatilgan morkov, sarimsoq, mayonez", descEn: "Boiled carrot, garlic, mayonnaise",
+            price: "10 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxelD7kb0Uk4hkUzUhPZFiOF_m1T972HWY5Q&s"
+        },
+        {
+            id: 8, category: 'gosht',
+            nameUz: "Qo'y go'shti (kabob)", nameEn: "Lamb Kebab",
+            descUz: "Mangalda qilingan qo'y kabob", descEn: "Grilled lamb kebab",
+            price: "45 000", badgeUz: "Mashhur", badgeEn: "Popular",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs2NxJzyojC1EjQJWaT_BI1YkeH_fzy-s3Ag&s"
+        },
+        {
+            id: 9, category: 'gosht',
+            nameUz: "Qozon kabob", nameEn: "Kazan Kebab",
+            descUz: "Qozonda pishirilgan go'sht va kartoshka", descEn: "Meat and potatoes cooked in kazan",
+            price: "40 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxiyhDxa7-JeR9PLSXzjHeduikkBpx626Gig&s"
+        },
+        {
+            id: 10, category: 'ichimlik',
+            nameUz: "Ayron", nameEn: "Ayran",
+            descUz: "Tabiiy qatiqdan tayyorlangan", descEn: "Made from natural yogurt",
+            price: "8 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpvRRTNYo9H5ZXDlwz64RaZ6kNToyN2yxMYg&s"
+        },
+        {
+            id: 11, category: 'ichimlik',
+            nameUz: "Yashil choy", nameEn: "Green Tea",
+            descUz: "Qo'noq choy, an'anaviy uslubda", descEn: "Kokcha tea, traditional style",
+            price: "5 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBPgBfY2Smb-kcsYE6fF4YVW-si3e7vU09mw&s"
+        },
+        {
+            id: 12, category: 'ichimlik',
+            nameUz: "Suv (0.5L)", nameEn: "Water (0.5L)",
+            descUz: "Mineral suv", descEn: "Mineral water",
+            price: "4 000", badgeUz: "",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6s45zOt4XlMH7jP0LDPRNpLNz0HvrERGcpQ&s"
+        }
+    ];
+
+    // ===== REVIEWS DATA =====
+    const reviews = [
+        {
+            nameUz: "Sardor Karimov", nameEn: "Sardor Karimov",
+            textUz: "Toshkentda eng yaxshi plov shu yerda! Ta'mi ajoyib, xizmat yaxshi. Har hafta kelaman.",
+            textEn: "Best plov in Tashkent is here! Amazing taste, good service. I come every week.",
+            stars: 5, date: "2024-11-15",
+            avatar: "https://picsum.photos/seed/avatar-sardor/100/100.jpg"
+        },
+        {
+            nameUz: "Nilufar Xasanova", nameEn: "Nilufar Hasanova",
+            textUz: "To'y oshi buyurdik — mehmonlar juda mamnun bo'ldi. Tandir noni ham zo'r!",
+            textEn: "We ordered wedding plov — guests were very satisfied. Tandir bread is also great!",
+            stars: 5, date: "2024-11-10",
+            avatar: "https://picsum.photos/seed/avatar-nilufar/100/100.jpg"
+        },
+        {
+            nameUz: "Jasur Toshmatov", nameEn: "Jasur Toshmatov",
+            textUz: "Atrof toza, xizmatachilar ota-onali. Plov haqiqiy Toshkent uslubida.",
+            textEn: "Clean surroundings, respectful staff. Plov is truly Tashkent style.",
+            stars: 5, date: "2024-11-08",
+            avatar: "https://picsum.photos/seed/avatar-jasur/100/100.jpg"
+        },
+        {
+            nameUz: "Dilnoza Rahimova", nameEn: "Dilnoza Rahimova",
+            textUz: "Oilam bilan kelganimizda har doim xursand bo'lamiz. Bolalar ham yaxshi ko'radi.",
+            textEn: "We're always happy when we come with family. Kids love it too.",
+            stars: 4, date: "2024-10-28",
+            avatar: "https://picsum.photos/seed/avatar-dilnoza/100/100.jpg"
+        },
+        {
+            nameUz: "Bobur Aliyev", nameEn: "Bobur Aliyev",
+            textUz: "Chet eldan kelgan do'stlarimga olib keldim. Ular hayratda qoldilar!",
+            textEn: "Brought my foreign friends here. They were amazed!",
+            stars: 5, date: "2024-10-20",
+            avatar: "https://picsum.photos/seed/avatar-bobur/100/100.jpg"
+        },
+        {
+            nameUz: "Malika Usmonova", nameEn: "Malika Usmonova",
+            textUz: "Kabob va achchiq-chuchuk ajoyib kombinatsiya. Narxi ham maqbul.",
+            textEn: "Kebab and achchiq-chuchuk is an amazing combination. Price is also reasonable.",
+            stars: 4, date: "2024-10-15",
+            avatar: "https://picsum.photos/seed/avatar-malika/100/100.jpg"
+        }
+    ];
+
+    // ===== STATE =====
+    let currentLang = 'uz';
+    let isDark = true;
+
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+        }, 2000);
+    });
+
+    // ===== RENDER MENU =====
+    function renderMenu(category = 'all') {
+        const grid = document.getElementById('menu-grid');
+        const filtered = category === 'all' ? menuItems : menuItems.filter(i => i.category === category);
+        
+        grid.innerHTML = filtered.map((item, idx) => `
+            <div class="menu-card reveal reveal-delay-${Math.min(idx % 4 + 1, 4)}" data-category="${item.category}">
+                <div class="menu-card-img">
+                    <img src="${item.img}" alt="${currentLang === 'uz' ? item.nameUz : item.nameEn}" loading="lazy">
+                    ${item.badgeUz ? `<div class="menu-card-badge">${currentLang === 'uz' ? item.badgeUz : item.badgeEn}</div>` : ''}
+                </div>
+                <div class="menu-card-body">
+                    <div class="menu-card-name">${currentLang === 'uz' ? item.nameUz : item.nameEn}</div>
+                    <div class="menu-card-desc">${currentLang === 'uz' ? item.descUz : item.descEn}</div>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">${item.price} <small>so'm</small></div>
+                        <button class="menu-card-add" onclick="addToOrder('${currentLang === 'uz' ? item.nameUz : item.nameEn}')">
+                            <span class="iconify" data-icon="lucide:plus"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        // Re-observe new cards
+        setTimeout(() => {
+            grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }, 50);
+    }
+
+    // ===== RENDER REVIEWS =====
+    function renderReviews() {
+        const scroll = document.getElementById('reviews-scroll');
+        scroll.innerHTML = reviews.map(r => `
+            <div class="review-card">
+                <div class="review-header">
+                    <img class="review-avatar" src="${r.avatar}" alt="${currentLang === 'uz' ? r.nameUz : r.nameEn}" loading="lazy">
+                    <div>
+                        <div class="review-name">${currentLang === 'uz' ? r.nameUz : r.nameEn}</div>
+                        <div class="review-date">${r.date}</div>
+                    </div>
+                </div>
+                <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+                <div class="review-text">${currentLang === 'uz' ? r.textUz : r.textEn}</div>
+            </div>
+        `).join('');
+    }
+
+    // ===== MENU TABS =====
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            renderMenu(tab.dataset.category);
+        });
+    });
+
+    // ===== LANGUAGE TOGGLE =====
+    function toggleLang() {
+        currentLang = currentLang === 'uz' ? 'en' : 'uz';
+        document.getElementById('lang-btn').textContent = currentLang === 'uz' ? 'EN' : 'УЗ';
+        document.documentElement.lang = currentLang;
+
+        document.querySelectorAll('[data-uz]').forEach(el => {
+            el.textContent = el.getAttribute(`data-${currentLang}`);
+        });
+
+        renderMenu(document.querySelector('.menu-tab.active').dataset.category);
+        renderReviews();
+        showToast(currentLang === 'uz' ? 'Til o\'zgartirildi: O\'zbekcha' : 'Language changed: English');
+    }
+
+    // ===== THEME TOGGLE =====
+    function toggleTheme() {
+        isDark = !isDark;
+        document.body.classList.toggle('light-mode', !isDark);
+        const icon = document.getElementById('theme-icon');
+        icon.setAttribute('data-icon', isDark ? 'lucide:sun' : 'lucide:moon');
+        showToast(isDark ? 'Qorong\'u rejim' : 'Yorug\' rejim');
+    }
+
+    // ===== MOBILE MENU =====
+    function toggleMobile() {
+        document.getElementById('mobile-menu').classList.toggle('open');
+        document.body.style.overflow = document.getElementById('mobile-menu').classList.contains('open') ? 'hidden' : '';
+    }
+
+    // ===== TOAST =====
+    function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span class="iconify" data-icon="lucide:check-circle"></span>${message}`;
+        container.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.add('out');
+            setTimeout(() => toast.remove(), 300);
+        }, 2500);
+    }
+
+    // ===== ADD TO ORDER =====
+    function addToOrder(name) {
+        showToast(`${currentLang === 'uz' ? 'Qo\'shildi' : 'Added'}: ${name}`);
+    }
+
+    // ===== LIGHTBOX =====
+    function openLightbox(el) {
+        const img = el.querySelector('img');
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ===== NAVBAR SCROLL =====
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const st = window.scrollY;
+        navbar.classList.toggle('scrolled', st > 50);
+        lastScroll = st;
+    });
+
+    // ===== ACTIVE NAV LINK =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links .nav-link');
+    
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const top = section.offsetTop - 100;
+            if (window.scrollY >= top) current = section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+        });
+    });
+
+    // ===== REVEAL ON SCROLL =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ===== INIT =====
+    renderMenu('all');
+    renderReviews();
+    </script>
+</body>
+</html>
